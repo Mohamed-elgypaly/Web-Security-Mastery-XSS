@@ -1,17 +1,14 @@
-# 📝 Step-by-Step XSS Hunting Checklist
-*Autonomously synthesized from global research nodes.*
+# Cross-Site Scripting (XSS) Assessment Checklist
 
-## 🔍 Phase 1: Identification
-- [ ] Identify all input vectors (URL params, headers, JSON body).
-- [ ] Map out the reflection points in the application response.
-- [ ] Check for 'hidden' parameters using fuzzed wordlists.
+## 1. Context Mapping (Reflection & Storage Sinks)
+- [ ] Identify exact output context before testing payloads: HTML body, quoted/unquoted attribute, URL attribute (`href`, `src`, `action`), inline `<script>` string/JSON, or DOM sink.
+- [ ] Trace stored user fields rendered across secondary surfaces (admin dashboards, audit logs, invoice PDFs, email previews).
 
-## 🧪 Phase 2: Probing & Fuzzing
-- [ ] Inject basic polyglots to detect filtering logic.
-- [ ] Analyze behavior variations (time delays, status codes, content length).
-- [ ] Cross-reference results with the `Payloads.json` in this repository.
+## 2. DOM & Client-Side Sinks
+- [ ] Audit dangerous sinks: `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `dangerouslySetInnerHTML`, `v-html`, `eval`, `Function`, and `location.assign`.
+- [ ] Inspect `postMessage` event listeners for missing `event.origin` verification.
+- [ ] Test user-supplied links (`profile_url`, `website`, `redirect`, Markdown links) for `javascript:` and `data:` scheme execution.
 
-## 🛡️ Phase 3: Bypass & Exploitation
-- [ ] Attempt encoding bypasses (Double URL, Base64, Hex).
-- [ ] Test for context-specific escapes (JavaScript strings, HTML attributes).
-- [ ] Validate impact (Can it lead to data theft? Account takeover?).
+## 3. Content-Security-Policy (CSP) & Mitigations Review
+- [ ] Check whether CSP relies on `'unsafe-inline'`, `'unsafe-eval'`, overly broad CDN wildcards (JSONP/Angular gadgets), or static reused nonces.
+- [ ] Confirm `X-Content-Type-Options: nosniff` and safe `Content-Disposition: attachment` headers on user-uploaded files (SVG/HTML/XML).
